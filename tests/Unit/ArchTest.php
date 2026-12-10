@@ -40,3 +40,9 @@ arch('models have factories and declare their fillable attributes')
     ->classes()
     ->toUseTrait(HasFactory::class)
     ->toHaveAttribute(Fillable::class);
+
+test('migrations are forward-only and do not define down()', function (string $path) {
+    $migration = require $path;
+
+    expect(method_exists($migration, 'down'))->toBeFalse();
+})->with(fn (): array => glob(dirname(__DIR__, 2).'/database/migrations/*.php'));

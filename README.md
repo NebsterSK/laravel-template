@@ -78,7 +78,7 @@ Index pages use `spatie/laravel-query-builder` for search, filtering, and sortin
 
 ### Migrations
 
-Migrations never reference app classes (models, enums, …). Data inserted by a migration uses `DB::table(...)` and hardcoded values, so each migration stays an immutable, dependency-free snapshot. Seeders may use models and factories.
+Migrations are forward-only (no `down()`; undo with a new migration) and never reference app classes (models, enums, …). Data inserted by a migration uses `DB::table(...)` and hardcoded values, so each migration stays an immutable, dependency-free snapshot. Seeders may use models and factories.
 
 ### Strict Eloquent
 
