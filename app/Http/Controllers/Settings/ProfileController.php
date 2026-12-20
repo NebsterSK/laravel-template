@@ -29,10 +29,9 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request, #[CurrentUser] User $user): RedirectResponse
     {
         $data = $request->toData();
-        $user = $request->user();
 
         $user->fill($data->toArray());
 
@@ -50,10 +49,8 @@ class ProfileController extends Controller
     /**
      * Delete the user's profile.
      */
-    public function destroy(ProfileDeleteRequest $request): RedirectResponse
+    public function destroy(ProfileDeleteRequest $request, #[CurrentUser] User $user): RedirectResponse
     {
-        $user = $request->user();
-
         Auth::logout();
 
         $user->delete();
